@@ -1,0 +1,50 @@
+# ========================================
+# 云效字段映射配置
+# ========================================
+
+# 云效API配置
+api:
+  url: "https://openapi-rdc.aliyuncs.com/oapi/v1/projex/organizations/62cf7f0b487c500c27f70f94/workitems"
+  token: "pt-AGjNqNjZAMW3Xa6hGDunJhmq_065b5172-a995-4ce9-b3fc-0c1aa34383cb"
+
+# 云效固定字段配置
+fixed_fields:
+  assignedTo: "62f36e2d90b1cc63542c5b2e"
+  operatorId: "62f36e2d90b1cc63542c5b2e"
+  spaceId: "c2ffb258fe7387e0c373fb4e02"
+  verifier: "62f36e2d90b1cc63542c5b2e"
+  workitemTypeId: "37da3a07df4d08aef2e3b393"
+
+# 帮我吧字段到云效字段的映射
+field_mappings:
+  # 固定值字段
+  fixed_custom_fields:
+    "7e6cd145b1edbec004adbae072": "线上环境"
+    "76b8870aefe54984080cb85ed3": "内部反馈"
+    "b02f4077cea90eab1a18b74194": "不涉及"
+
+  # 优先级映射 (帮我吧 -> 云效identifier)
+  priority:
+    "低": "09dbb8bf7ee54cba5f2523d1ff"
+    "中": "3a8da1c652c6c84f838c2fb838"
+    "高": "75564082f85c23da87dd1d4783"
+    "紧急": "c974669ad0c3f11d202eebc8a1"
+
+  # 严重程度映射
+  seriousLevel:
+    "1-致命": "cbce7c1db658b880029aedca9a"
+    "2-严重": "e6b5e75b4aa69ce1a105063e33"
+    "3-一般": "171b5b3020ee6f03e287b64767"
+    "4-轻微": "3ece6291aeeb739c3402b99fbe"
+
+  # 缺陷类型 (直接使用显示值)
+  缺陷类型: "4d648eddab44f0076c80b1702e"
+
+  # 业务域 (直接使用显示值)
+  业务域: "a94d7092ee53ccce25fd4cfd30"
+
+  # 发现版本 (直接使用显示值)
+  发现版本: "c40f474ad6abfa8022e2a5b0d1"
+
+  # 客户名称 (直接使用显示值)
+  客户名称: "5acdc85ec65b3b695b2d70cb1e"

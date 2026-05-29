@@ -1,29 +1,33 @@
-from pydantic_settings import BaseSettings
-from pydantic import Field
-from typing import Optional
+"""
+应用配置，从 .env 文件加载
+"""
+import os
+from dotenv import load_dotenv
+from pathlib import Path
 
 
-class Settings(BaseSettings):
-    """应用配置，从 .env 文件加载"""
+# 加载 .env 文件
+env_path = Path(__file__).parent.parent / ".env"
+if env_path.exists():
+    load_dotenv(env_path)
 
-    # 源系统配置
-    source_base_url: str = Field(..., alias="SOURCE_BASE_URL")
-    source_api_token: str = Field(..., alias="SOURCE_API_TOKEN")
-    source_api_version: str = Field("v1", alias="SOURCE_API_VERSION")
 
-    # 目标系统配置
-    target_base_url: str = Field(..., alias="TARGET_BASE_URL")
-    target_api_key: str = Field(..., alias="TARGET_API_KEY")
-    target_api_secret: str = Field(..., alias="TARGET_API_SECRET")
-
+class Settings:
+    """应用配置类"""
+    
+    # 帮我吧系统配置（源系统）
+    BANGWO8_BASE_URL: str = os.getenv("BANGWO8_BASE_URL", "https://www.bangwo8.com")
+    BANGWO8_AUTHORIZATION: str = os.getenv("BANGWO8_AUTHORIZATION", "")
+    BANGWO8_COOKIE: str | None = os.getenv("BANGWO8_COOKIE", None)
+    
+    # 帮我吧查询条件配置
+    BANGWO8_FIELD_2156: str | None = os.getenv("BANGWO8_FIELD_2156", None)
+    BANGWO8_FIELD_2157: str | None = os.getenv("BANGWO8_FIELD_2157", None)
+    BANGWO8_QUERY_DAYS: int = int(os.getenv("BANGWO8_QUERY_DAYS", "15"))
+    
     # 同步配置
-    sync_interval_minutes: int = Field(5, alias="SYNC_INTERVAL_MINUTES")
-    sync_batch_size: int = Field(100, alias="SYNC_BATCH_SIZE")
-
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        case_sensitive = False
+    SYNC_INTERVAL_SECONDS: int = int(os.getenv("SYNC_INTERVAL_SECONDS", "300"))
+    SYNC_BATCH_SIZE: int = int(os.getenv("SYNC_BATCH_SIZE", "100"))
 
 
 settings = Settings()

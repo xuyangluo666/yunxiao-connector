@@ -11,3 +11,12 @@ logs/
 .DS_Store
 .vscode/
 .idea/
+
+# 同步结果文件
+last_sync_results.json
+sync_results.json
+test_field_mapping_result.json
+
+# 其他临时文件
+*.tmp
+*.bak
