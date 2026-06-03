@@ -5,7 +5,7 @@
 # 云效API配置
 api:
   url: "https://openapi-rdc.aliyuncs.com/oapi/v1/projex/organizations/62cf7f0b487c500c27f70f94/workitems"
-  token: "pt-AGjNqNjZAMW3Xa6hGDunJhmq_065b5172-a995-4ce9-b3fc-0c1aa34383cb"
+  token: ""
 
 # 云效固定字段配置
 fixed_fields:
@@ -40,8 +40,16 @@ field_mappings:
   # 缺陷类型 (直接使用显示值)
   缺陷类型: "4d648eddab44f0076c80b1702e"
 
-  # 业务域 (直接使用显示值)
+  # 业务域映射
   业务域: "a94d7092ee53ccce25fd4cfd30"
+  businessDomain:
+    "RPA-编辑侧": "RPA-编辑侧"
+    "AI算法": "AI算法"
+    "comman-公共基建": "comman-公共基建"
+    "控制器&运营平台": "控制器&运营平台"
+    "Agent-业务": "Agent-业务"
+    "RPA-核心引擎": "RPA-核心引擎"
+    "RPA-执行侧": "RPA-执行侧"
 
   # 发现版本 (直接使用显示值)
   发现版本: "c40f474ad6abfa8022e2a5b0d1"

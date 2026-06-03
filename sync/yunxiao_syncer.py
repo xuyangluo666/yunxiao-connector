@@ -27,7 +27,7 @@ class YunxiaoSyncer:
         
         self.config = self._load_config(config_path)
         self.api_url = self.config.get("api", {}).get("url", "")
-        self.api_token = self.config.get("api", {}).get("token", "")
+        self.api_token = os.getenv("YUNXIAO_API_TOKEN", self.config.get("api", {}).get("token", ""))
         self.fixed_fields = self.config.get("fixed_fields", {})
         self.field_mappings = self.config.get("field_mappings", {})
     
@@ -67,6 +67,11 @@ class YunxiaoSyncer:
         }
         return defect_type_map.get(bangwo_defect_type)
     
+    def _map_business_domain(self, bangwo_business_domain: str) -> Optional[str]:
+        """映射业务域到云效值"""
+        business_domain_map = self.field_mappings.get("businessDomain", {})
+        return business_domain_map.get(bangwo_business_domain)
+    
     def create_workitem(self, processed_ticket: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """
         创建云效工作项
@@ -87,14 +92,31 @@ class YunxiaoSyncer:
         version_value = custom_fields.get("发现版本")
         customer_name_value = custom_fields.get("客户名称")
         
+        # 打印所有字段的值
+        logger.info(f"原始字段值:")
+        logger.info(f"  优先级: {priority_value}")
+        logger.info(f"  严重程度: {serious_level_value}")
+        logger.info(f"  缺陷类型: {defect_type_value}")
+        logger.info(f"  业务域: {business_domain_value}")
+        logger.info(f"  发现版本: {version_value}")
+        logger.info(f"  客户名称: {customer_name_value}")
+        
         # 映射字段
         yunxiao_priority = self._map_priority(priority_value) or "09dbb8bf7ee54cba5f2523d1ff"
         yunxiao_serious_level = self._map_serious_level(serious_level_value) or "3ece6291aeeb739c3402b99fbe"
         yunxiao_defect_type = self._map_defect_type(defect_type_value) or "功能问题"
         
-        # 直接使用帮我吧的值，但用默认值防止空值
-        # 暂时先用固定值，等确认云效的有效值后再调整
-        yunxiao_business_domain = "RPA-核心引擎"
+        # 打印映射后的字段
+        logger.info(f"映射后的字段值:")
+        logger.info(f"  优先级: {yunxiao_priority}")
+        logger.info(f"  严重程度: {yunxiao_serious_level}")
+        logger.info(f"  缺陷类型: {yunxiao_defect_type}")
+        
+        # 业务域处理：直接使用帮我吧返回的文本
+        yunxiao_business_domain = business_domain_value
+        
+        logger.info(f"  业务域 (映射后): {yunxiao_business_domain}")
+        
         yunxiao_version = version_value or "7.3.5"
         yunxiao_customer_name = customer_name_value or "XX科技有限公司"
         
